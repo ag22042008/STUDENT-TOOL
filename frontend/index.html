@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Unified Hub AI — Study &amp; Insight Studio</title>
+  <title>Study &amp; Insight Suite — Studio Home</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -12,355 +12,193 @@
   />
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
-<body>
+<body class="home-body">
   <!-- ====================================================================
-       Sticky Top Studio Bar
+       Top Header Bar (Matches "3. Studio home")
        ==================================================================== -->
-  <header class="studio-topbar">
-    <div class="topbar-inner">
-      <a href="#hero-section" class="studio-logo" data-scroll="#hero-section">
-        <span class="logo-tile">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 4v9a6 6 0 0 0 12 0V4" />
-            <line x1="6" y1="11" x2="18" y2="11" />
-          </svg>
-        </span>
-        <span class="logo-word">UNIFIED HUB</span>
-        <span class="logo-ai">AI</span>
+  <header class="home-topbar">
+    <div class="home-topbar-inner">
+      <a href="./index.html" class="suite-wordmark">
+        Study &amp; Insight <span>Suite</span>
       </a>
 
-      <nav class="topbar-nav" aria-label="Primary Navigation">
-        <button type="button" class="topbar-pill" data-scroll="#hero-section">THE METHOD</button>
-        <button type="button" class="topbar-pill" data-scroll="#rooms-section">STUDY ROOMS</button>
-        <span class="topbar-sep" aria-hidden="true"></span>
-        <button type="button" class="topbar-live" data-scroll="#live-studio">
-          <span class="live-dot"></span>
-          <span>LIVE STUDIO</span>
-        </button>
+      <nav class="home-topbar-actions" aria-label="Studio Navigation">
+        <a href="#rooms-section" class="topbar-outline-btn">STUDY ROOMS</a>
+        <a href="./minutemind.html" target="_blank" rel="noopener" class="topbar-outline-btn">OPEN WORKSPACE</a>
       </nav>
     </div>
   </header>
 
   <!-- ====================================================================
-       Section 1 — Dark Espresso Editorial Hero Stage
+       Dark Studio Hero ("Your lecture is over. Now learn it.")
        ==================================================================== -->
-  <section id="hero-section" class="hero-stage">
-    <div class="hero-stage-inner">
-      <!-- Left Editorial Copy -->
-      <div class="hero-copy">
-        <div class="hero-eyebrow-row">
-          <span class="eyebrow-rule"></span>
-          <span class="hero-eyebrow-text">AN AI LEARNING &amp; INSIGHT STUDIO</span>
-        </div>
+  <section class="home-hero">
+    <div class="home-hero-inner">
+      <!-- Left Copy -->
+      <div class="home-hero-copy">
+        <div class="home-eyebrow">A STUDY DESK THAT LISTENS AND READS</div>
 
-        <h1 class="hero-headline">
-          Study like<br />
-          every idea<br />
-          is <span class="text-coral">already</span><br />
-          <span class="text-coral">clear.</span>
+        <h1 class="home-headline">
+          Your lecture<br />
+          is over. <span class="text-coral">Now</span><br />
+          <span class="text-coral">learn it.</span>
         </h1>
 
-        <p class="hero-lead">
-          Unified Hub turns raw lecture recordings, dense readings, and tough questions into something you can see, query, and master on purpose.
+        <p class="home-lead">
+          Turn recordings and course files into notes you can check, questions you can answer and ideas you can explain back.
         </p>
 
-        <div class="hero-cta-row">
-          <button type="button" class="cta-studio-btn" data-scroll="#live-studio">
-            <span class="cta-dot"></span>
-            <span>ENTER THE STUDIO</span>
-            <span class="cta-arrow">↗</span>
-          </button>
-
-          <button type="button" class="cta-explore-btn" data-scroll="#rooms-section">
-            <span>SCROLL TO EXPLORE</span>
-            <span>↘</span>
-          </button>
+        <div class="home-cta-row">
+          <a href="./minutemind.html" target="_blank" rel="noopener" class="home-cta-pill">
+            <span>ENTER THE DESK</span>
+            <span>→</span>
+          </a>
+          <a href="#rooms-section" class="home-cta-ghost">
+            <span>SEE THE ROOMS</span>
+            <span>↓</span>
+          </a>
         </div>
       </div>
 
-      <!-- Right Storyboard / Signal Sketch Board -->
-      <div class="hero-visual-col">
-        <div class="storyboard-stack">
-          <div class="storyboard-backdrop"></div>
-          <div class="storyboard-frame">
-            <div class="storyboard-hud-top">
-              <span class="hud-play">▶</span>
-              <span>SIGNAL STUDY / TAKE 01</span>
+      <!-- Right Cream Storyboard Card (1 / HEAR IT, 2 / NOTE IT, 3 / EXPLAIN IT) -->
+      <div class="home-hero-visual">
+        <div class="desk-board-card">
+          <div class="desk-board-inner">
+            <!-- Step 1: 1 / HEAR IT -->
+            <div class="board-hear-row">
+              <div class="board-step-block">
+                <div class="board-step-tag">1 / HEAR IT</div>
+                <div class="board-waveform" aria-hidden="true">
+                  <span style="height:12px"></span>
+                  <span style="height:26px"></span>
+                  <span style="height:18px"></span>
+                  <span style="height:44px"></span>
+                  <span style="height:14px"></span>
+                  <span style="height:34px"></span>
+                  <span style="height:58px"></span>
+                  <span style="height:22px"></span>
+                  <span style="height:48px"></span>
+                  <span style="height:30px"></span>
+                  <span style="height:64px"></span>
+                  <span style="height:24px"></span>
+                  <span style="height:42px"></span>
+                  <span style="height:18px"></span>
+                  <span style="height:32px"></span>
+                  <span style="height:14px"></span>
+                </div>
+              </div>
+
+              <!-- Dotted coral trail -->
+              <svg class="board-dotted-arc" viewBox="0 0 210 70" fill="none" aria-hidden="true">
+                <path d="M4 38 C 48 6, 98 64, 152 32 S 196 14, 206 34"
+                      stroke="#DF7A5E" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round" />
+              </svg>
             </div>
 
-            <!-- Hand-drafted Acoustic & Study Architecture SVG -->
-            <svg class="storyboard-svg" viewBox="0 0 640 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Signal & study architecture storyboard">
-              <defs>
-                <radialGradient id="paperGlow" cx="56%" cy="44%" r="60%">
-                  <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.92" />
-                  <stop offset="65%" stop-color="#EFE6D6" stop-opacity="0.55" />
-                  <stop offset="100%" stop-color="#DDD0BC" stop-opacity="0.85" />
-                </radialGradient>
-              </defs>
-              <rect width="640" height="430" fill="url(#paperGlow)" />
+            <!-- Steps 2 & 3: 2 / NOTE IT -> 3 / EXPLAIN IT -->
+            <div class="board-bottom-row">
+              <div class="board-note-col">
+                <div class="board-step-tag">2 / NOTE IT</div>
+                <div class="note-sheet-card" aria-hidden="true">
+                  <span class="note-margin-line"></span>
+                  <div class="note-lines">
+                    <span></span>
+                    <span></span>
+                    <span class="highlighted"></span>
+                    <span></span>
+                    <span class="short"></span>
+                  </div>
+                </div>
+              </div>
 
-              <!-- Subtle technical drafting axes -->
-              <line x1="58" y1="95" x2="585" y2="95" stroke="#2D2620" stroke-opacity="0.22" stroke-width="1" />
-              <line x1="58" y1="242" x2="585" y2="242" stroke="#2D2620" stroke-opacity="0.18" stroke-width="1" />
-              <line x1="420" y1="48" x2="420" y2="372" stroke="#C59B4F" stroke-opacity="0.25" stroke-width="0.9" stroke-dasharray="3 4" />
+              <svg class="board-arrow-svg" viewBox="0 0 54 44" fill="none" aria-hidden="true">
+                <path d="M4 34 C 20 32, 32 22, 46 10" stroke="#DF7A5E" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M38 9 L47 9 L45 18" stroke="#DF7A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
 
-              <!-- Top Acoustic Waveform Oscillation -->
-              <g stroke="#2B241E" stroke-linecap="round">
-                <line x1="145" y1="95" x2="508" y2="95" stroke-width="1.3" stroke-opacity="0.7" />
-                <circle cx="145" cy="95" r="2.2" fill="#2B241E" />
-                <circle cx="508" cy="95" r="2.2" fill="#2B241E" />
-                <path d="M185 95 L190 88 L195 103 L200 79 L205 114 L210 66 L215 126 L220 51 L224 134 L229 44 L234 128 L239 58 L244 118 L249 71 L254 109 L259 83 L264 102 L270 88 L276 99 L282 91 L290 98 L298 92 L308 97 L320 89 L328 103 L336 86 L344 101 L354 92 L366 98 L380 93 L396 97 L415 92 L432 98 L452 94 L474 96"
-                      fill="none" stroke-width="1.25" stroke-opacity="0.82" />
-              </g>
-
-              <!-- Sweeping Terracotta & Ochre Signal Arcs -->
-              <path d="M84 188 C 190 112, 305 122, 405 178 S 530 220, 578 148"
-                    fill="none" stroke="#C85A40" stroke-width="1.45" stroke-opacity="0.8" />
-              <path d="M98 225 C 210 175, 318 182, 420 218 S 528 248, 572 198"
-                    fill="none" stroke="#C59B4F" stroke-width="1.25" stroke-opacity="0.78" />
-              <path d="M92 332 C 215 280, 336 355, 558 292"
-                    fill="none" stroke="#C85A40" stroke-width="1.2" stroke-opacity="0.68" />
-
-              <!-- Center Microphone / Signal Reticle -->
-              <g transform="translate(420, 240)">
-                <circle cx="0" cy="0" r="34" fill="none" stroke="#C59B4F" stroke-width="1" stroke-opacity="0.55" />
-                <circle cx="0" cy="0" r="22" fill="none" stroke="#C59B4F" stroke-width="1" stroke-opacity="0.4" />
-                <line x1="-46" y1="0" x2="46" y2="0" stroke="#C59B4F" stroke-width="0.9" stroke-opacity="0.65" />
-                <line x1="0" y1="-46" x2="0" y2="46" stroke="#C59B4F" stroke-width="0.9" stroke-opacity="0.65" />
-                <rect x="-5" y="-13" width="10" height="17" rx="5" fill="none" stroke="#2B241E" stroke-width="1.8" />
-                <path d="M-10 -2 A 10 10 0 0 0 10 -2" fill="none" stroke="#2B241E" stroke-width="1.6" />
-                <line x1="0" y1="8" x2="0" y2="15" stroke="#2B241E" stroke-width="1.6" />
-                <line x1="-6" y1="15" x2="6" y2="15" stroke="#2B241E" stroke-width="1.6" />
-              </g>
-
-              <!-- Left Drafted Speaker / Thinker Figure -->
-              <g stroke="#2B241E" stroke-width="2" fill="none" stroke-linecap="round">
-                <circle cx="215" cy="202" r="19" />
-                <line x1="215" y1="221" x2="215" y2="294" stroke="#C85A40" />
-                <line x1="215" y1="248" x2="174" y2="270" />
-                <line x1="215" y1="244" x2="258" y2="226" />
-                <line x1="215" y1="294" x2="190" y2="338" />
-                <line x1="215" y1="294" x2="239" y2="338" />
-                <!-- Voice projection arcs -->
-                <path d="M258 190 A 48 48 0 0 1 278 238" stroke="#C85A40" stroke-width="1.7" />
-                <path d="M273 178 A 66 66 0 0 1 298 244" stroke="#C85A40" stroke-width="1.4" />
-              </g>
-
-              <!-- Right Trio of Study / Console Figures -->
-              <g stroke="#2B241E" stroke-width="1.8" fill="none" stroke-linecap="round">
-                <!-- Node 1 -->
-                <circle cx="445" cy="295" r="14" />
-                <line x1="445" y1="309" x2="445" y2="352" />
-                <line x1="445" y1="326" x2="420" y2="346" />
-                <line x1="445" y1="326" x2="470" y2="346" />
-                <!-- Node 2 -->
-                <circle cx="508" cy="291" r="14" />
-                <line x1="508" y1="305" x2="508" y2="352" />
-                <line x1="508" y1="324" x2="483" y2="346" />
-                <line x1="508" y1="324" x2="533" y2="346" />
-                <!-- Node 3 -->
-                <circle cx="570" cy="296" r="14" />
-                <line x1="570" y1="310" x2="570" y2="352" />
-                <line x1="570" y1="327" x2="545" y2="346" />
-                <line x1="570" y1="327" x2="594" y2="346" />
-                <line x1="412" y1="360" x2="602" y2="360" stroke-width="1.6" />
-              </g>
-
-              <!-- Bottom Secondary Waveform -->
-              <path d="M250 335 L258 329 L264 342 L270 318 L275 352 L281 305 L286 362 L292 312 L298 349 L304 321 L310 343 L318 328 L326 339 L336 332 L348 337 L362 333 L378 336"
-                    fill="none" stroke="#2B241E" stroke-width="1.15" stroke-opacity="0.72" />
-
-              <!-- Drafting Callout Notes (1), (2), (3) -->
-              <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#5D5247">
-                <circle cx="64" cy="148" r="9" fill="none" stroke="#5D5247" stroke-width="0.9" />
-                <text x="61" y="152">1</text>
-                <text x="80" y="151" opacity="0.75">capture &amp; chunk</text>
-
-                <circle cx="352" cy="166" r="3.5" fill="#C59B4F" />
-                <circle cx="368" cy="154" r="3.5" fill="#C59B4F" opacity="0.65" />
-
-                <circle cx="155" cy="364" r="9" fill="none" stroke="#5D5247" stroke-width="0.9" />
-                <text x="152" y="368">3</text>
-                <text x="172" y="368" opacity="0.75">socratic synthesis</text>
-              </g>
-            </svg>
-
-            <div class="storyboard-hud-bottom">
-              <span>UNIFIED HUB / SIGNAL BOARD</span>
-              <span class="hud-time">03:00</span>
+              <div class="board-explain-col">
+                <div class="board-step-tag">3 / EXPLAIN IT</div>
+                <div class="explain-dark-card">
+                  Why does it<br />
+                  <span class="explain-underline">work</span> that way?
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="storyboard-captions">
-          <span>UNIFIED HUB / ARCHITECTURE STUDY</span>
-          <span class="caption-gold">WATCH HOW RAW INPUT BECOMES MASTERY</span>
-        </div>
+        <div class="desk-board-caption">FROM SOUND TO SOMETHING YOU CAN SAY YOURSELF</div>
       </div>
     </div>
   </section>
 
   <!-- ====================================================================
-       Section 2 — Warm Parchment Study Rooms ("Three ways to build...")
+       Warm Parchment Rooms Section ("Three rooms, one semester.")
+       Each card opens in its own separate window/tab!
        ==================================================================== -->
-  <section id="rooms-section" class="rooms-section">
-    <div class="rooms-inner">
-      <div class="rooms-header">
-        <h2 class="rooms-headline">
-          Three ways to<br />
-          build deeper<br />
-          <span class="text-coral">mastery.</span>
+  <section id="rooms-section" class="home-rooms-section">
+    <div class="home-rooms-inner">
+      <div class="home-rooms-header">
+        <h2 class="home-rooms-title">
+          Three rooms,<br />
+          one <span class="text-coral-dark">semester.</span>
         </h2>
 
-        <p class="rooms-aside">
-          Every room gives you a different lens on the same goal: turning raw study material into lasting clarity.
+        <p class="home-rooms-sub">
+          Pick the room that matches what is in front of you: a recording, a document or a concept.
         </p>
       </div>
 
-      <div class="rooms-grid">
-        <!-- Room 01: MinuteMind -->
-        <article class="room-card active" data-room="minutemind" tabindex="0" role="button" aria-label="Open MinuteMind Studio">
-          <div class="room-card-top">
-            <span class="room-num">01</span>
-            <span class="room-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                <path d="M3 10c2.5-2 5 2 7.5 0s5-2 7.5 0" />
-                <path d="M3 15c2.5-2 5 2 7.5 0s5-2 7.5 0" />
-              </svg>
-            </span>
-          </div>
-
-          <div class="room-card-body">
-            <h3 class="room-title">MinuteMind</h3>
-            <div class="room-kicker">DECODE THE RECORDING.</div>
-            <p class="room-desc">
-              Turn long lectures and meetings into crisp summaries, action items, key decisions, and a transcript chatbot.
+      <div class="home-rooms-grid">
+        <!-- 01 MinuteMind (Opens in separate window) -->
+        <a href="./minutemind.html" target="_blank" rel="noopener" class="home-room-card">
+          <div class="home-room-num">01</div>
+          <div class="home-room-content">
+            <h3 class="home-room-name">MinuteMind</h3>
+            <div class="home-room-kicker">CATCH WHAT WAS SAID.</div>
+            <p class="home-room-desc">
+              Upload audio or video and get a summary, decisions, action items and answers from the transcript.
             </p>
-            <div class="room-footer">
-              <span>AUDIO / SUMMARY / RAG CHAT</span>
-              <span class="room-arrow">›</span>
+            <div class="home-room-footer">
+              <span>TRANSCRIPT / SUMMARY / Q&amp;A</span>
+              <span>→</span>
             </div>
           </div>
-          <span class="room-corner-orb" aria-hidden="true"></span>
-        </article>
+        </a>
 
-        <!-- Room 02: CourseMate-AI -->
-        <article class="room-card" data-room="coursemate" tabindex="0" role="button" aria-label="Open CourseMate-AI Studio">
-          <div class="room-card-top">
-            <span class="room-num">02</span>
-            <span class="room-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-              </svg>
-            </span>
-          </div>
-
-          <div class="room-card-body">
-            <h3 class="room-title">CourseMate-AI</h3>
-            <div class="room-kicker">GROUND EVERY ANSWER.</div>
-            <p class="room-desc">
-              Index PDFs and web pages into Chroma to ask questions with cited passages, voice input, and spoken answers.
+        <!-- 02 CourseMate (Opens in separate window) -->
+        <a href="./coursemate.html" target="_blank" rel="noopener" class="home-room-card">
+          <div class="home-room-num">02</div>
+          <div class="home-room-content">
+            <h3 class="home-room-name">CourseMate</h3>
+            <div class="home-room-kicker">ASK YOUR COURSE FILES.</div>
+            <p class="home-room-desc">
+              Add your documents and ask questions about what is in them.
             </p>
-            <div class="room-footer">
-              <span>PDF &amp; WEB / CITATIONS / VOICE</span>
-              <span class="room-arrow">›</span>
+            <div class="home-room-footer">
+              <span>DOCUMENTS / QUESTIONS</span>
+              <span>→</span>
             </div>
           </div>
-          <span class="room-corner-orb" aria-hidden="true"></span>
-        </article>
+        </a>
 
-        <!-- Room 03: Socratic Tutor -->
-        <article class="room-card" data-room="socratic" tabindex="0" role="button" aria-label="Open Socratic Tutor Studio">
-          <div class="room-card-top">
-            <span class="room-num">03</span>
-            <span class="room-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" />
-                <path d="M18 16l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1z" />
-              </svg>
-            </span>
-          </div>
-
-          <div class="room-card-body">
-            <h3 class="room-title">Socratic Tutor</h3>
-            <div class="room-kicker">EXPLAIN IT YOURSELF.</div>
-            <p class="room-desc">
-              Test true understanding through strict Level 0–4 escalating hints and live weak/strong topic tracking.
+        <!-- 03 Socratic Tutor (Opens in separate window) -->
+        <a href="./socratic.html" target="_blank" rel="noopener" class="home-room-card">
+          <div class="home-room-num">03</div>
+          <div class="home-room-content">
+            <h3 class="home-room-name">Socratic Tutor</h3>
+            <div class="home-room-kicker">EARN THE ANSWER.</div>
+            <p class="home-room-desc">
+              Work through a concept by answering guiding questions, one step at a time.
             </p>
-            <div class="room-footer">
-              <span>HINTS 0–4 / TOPICS / ANALYTICS</span>
-              <span class="room-arrow">›</span>
+            <div class="home-room-footer">
+              <span>HINTS / REASONING / RECALL</span>
+              <span>→</span>
             </div>
           </div>
-          <span class="room-corner-orb" aria-hidden="true"></span>
-        </article>
+        </a>
       </div>
     </div>
   </section>
-
-  <!-- ====================================================================
-       Section 3 — Live Interactive Studio Workspace
-       ==================================================================== -->
-  <section id="live-studio" class="studio-workspace-section">
-    <div class="workspace-header-bar">
-      <div class="workspace-header-left">
-        <span class="workspace-badge"><span class="live-dot"></span> LIVE STUDIO</span>
-        <span id="active-room-indicator" class="workspace-room-name">01 / MinuteMind</span>
-      </div>
-
-      <!-- Console Switcher Tabs -->
-      <nav class="console-nav" role="tablist" aria-label="Active Console">
-        <button class="nav-pill active" data-console="minutemind" role="tab" aria-selected="true">
-          <span class="nav-num">01</span>
-          <span>MinuteMind</span>
-        </button>
-        <button class="nav-pill" data-console="coursemate" role="tab" aria-selected="false">
-          <span class="nav-num">02</span>
-          <span>CourseMate-AI</span>
-        </button>
-        <button class="nav-pill" data-console="socratic" role="tab" aria-selected="false">
-          <span class="nav-num">03</span>
-          <span>Socratic Tutor</span>
-        </button>
-      </nav>
-
-      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle studio controls">
-        <span>☰</span> Studio Controls
-      </button>
-    </div>
-
-    <div class="app-shell">
-      <!-- Left Studio Control Deck -->
-      <aside id="sidebar" class="sidebar">
-        <div id="sidebar-minutemind" class="sidebar-panel active"></div>
-        <div id="sidebar-coursemate" class="sidebar-panel"></div>
-        <div id="sidebar-socratic" class="sidebar-panel"></div>
-      </aside>
-
-      <!-- Right Studio Main Stage -->
-      <main class="main-stage">
-        <div id="toast-container" class="toast-container" aria-live="polite"></div>
-
-        <section id="panel-minutemind" class="console-panel active"></section>
-        <section id="panel-coursemate" class="console-panel"></section>
-        <section id="panel-socratic" class="console-panel"></section>
-      </main>
-    </div>
-  </section>
-
-  <footer class="studio-footer">
-    <div class="studio-footer-inner">
-      <span>UNIFIED HUB AI · STUDY &amp; INSIGHT STUDIO</span>
-      <span>MINUTEMIND · COURSEMATE-AI · SOCRATIC TUTOR</span>
-    </div>
-  </footer>
-
-  <script src="./js/config.js"></script>
-  <script src="./js/api.js"></script>
-  <script src="./js/minutemind.js"></script>
-  <script src="./js/coursemate.js"></script>
-  <script src="./js/socratic.js"></script>
-  <script src="./js/main.js"></script>
 </body>
 </html>

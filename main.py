@@ -59,3 +59,12 @@ if os.path.isdir(FRONTEND_DIR):
     @app.api_route("/", methods=["GET", "HEAD"])
     def serve_index():
         return FileResponse(os.path.join(FRONTEND_DIR, "index.html"))
+
+    @app.get("/{page_name}.html")
+    def serve_html_page(page_name: str):
+        allowed = {"index", "minutemind", "coursemate", "socratic"}
+        if page_name in allowed:
+            target = os.path.join(FRONTEND_DIR, f"{page_name}.html")
+            if os.path.isfile(target):
+                return FileResponse(target)
+        return FileResponse(os.path.join(FRONTEND_DIR, "index.html"))

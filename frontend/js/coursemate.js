@@ -1,4 +1,4 @@
-/* CourseMate-AI Console UI Controller */
+/* CourseMate Workspace Controller (Matches "4. Student tool workspace") */
 
 (function () {
   const { apiFetch, escapeHtml, renderMarkdownSafe, showToast } = window.HubAPI;
@@ -22,6 +22,18 @@
     lambda_mult: 0.5,
   };
 
+  function stageCoralWaveHtml() {
+    const heights = [12, 24, 16, 32, 14, 28, 20, 34, 14, 20, 12];
+    return `
+      <div class="stage-empty-wave-row" aria-hidden="true">
+        <div class="stage-coral-bars">
+          ${heights.map((h) => `<span style="height:${h}px"></span>`).join("")}
+        </div>
+        <div class="stage-wave-rule"></div>
+      </div>
+    `;
+  }
+
   function renderSidebar() {
     const container = document.getElementById("sidebar-coursemate");
     if (!container || !cmState) return;
@@ -41,7 +53,7 @@
       .join("");
 
     const pdfChips = selectedPdfs
-      .map((f) => `<div class="file-chip"><span>📄 ${escapeHtml(f.name)}</span><span class="mono">${(f.size / 1024).toFixed(0)} KB</span></div>`)
+      .map((f) => `<div class="file-chip"><span>${escapeHtml(f.name)}</span><span class="mono">${(f.size / 1024).toFixed(0)} KB</span></div>`)
       .join("");
 
     const voiceLabels = cmState.voice_mode_labels || {
@@ -51,18 +63,15 @@
     };
 
     container.innerHTML = `
-      <div class="idx-step"><span class="idx-step-num">1</span><span class="idx-step-title">Add your sources</span></div>
-      <div class="idx-step-sub">PDF(s) and/or URLs</div>
-
       <div class="tab-strip">
-        <button class="tab-btn ${activeSourceTab === "pdf" ? "active" : ""}" data-tab="pdf">📄 PDF</button>
-        <button class="tab-btn ${activeSourceTab === "url" ? "active" : ""}" data-tab="url">🌐 URL</button>
+        <button class="tab-btn ${activeSourceTab === "pdf" ? "active" : ""}" data-tab="pdf">PDF Files</button>
+        <button class="tab-btn ${activeSourceTab === "url" ? "active" : ""}" data-tab="url">Web URLs</button>
       </div>
 
       <div class="tab-pane ${activeSourceTab === "pdf" ? "active" : ""}" id="cm-tab-pdf">
         <input id="cm-pdf-input" type="file" accept=".pdf" multiple hidden />
         <div id="cm-pdf-dropzone" class="dropzone">
-          <div class="dropzone-title">${selectedPdfs.length ? `${selectedPdfs.length} PDF(s) queued` : "Drop PDF file(s)"}</div>
+          <div class="dropzone-title">${selectedPdfs.length ? `${selectedPdfs.length} PDF(s) queued` : "Drop course PDF(s)"}</div>
           <div class="dropzone-sub">Click or drag &amp; drop</div>
         </div>
         ${pdfChips ? `<div class="file-chip-list">${pdfChips}</div>` : ""}
@@ -70,9 +79,10 @@
 
       <div class="tab-pane ${activeSourceTab === "url" ? "active" : ""}" id="cm-tab-url">
         <textarea id="cm-url-input" class="textarea" placeholder="One URL per line&#10;https://..."></textarea>
+        <div style="height:0.55rem;"></div>
       </div>
 
-      <div class="btn-row" style="margin-bottom:0.65rem;">
+      <div class="btn-row" style="margin-bottom:0.7rem;">
         <div class="field-group" style="margin:0;">
           <div class="field-label"><span>Chunk size</span></div>
           <input id="cm-chunk-size" class="input" type="number" min="200" max="4000" step="100" value="${settings.chunk_size}" />
@@ -83,12 +93,12 @@
         </div>
       </div>
 
-      <button id="cm-index-btn" class="btn btn-sage btn-block">📥 Index documents</button>
+      <button id="cm-index-btn" class="btn btn-primary btn-block">Index documents</button>
 
-      ${catalogHtml ? `<div style="margin-top:0.9rem;"><div class="nav-section-label">Catalog</div>${catalogHtml}</div>` : ""}
+      ${catalogHtml ? `<div style="margin-top:1rem;"><div class="eyebrow">Catalog</div>${catalogHtml}</div>` : ""}
 
       <hr class="divider" />
-      <div class="idx-step"><span class="idx-step-num">2</span><span class="idx-step-title">Analysis settings</span></div>
+      <div class="eyebrow">Analysis settings</div>
       <div class="idx-tag">Model: ${escapeHtml(cmState.model_name || "openai/gpt-oss-120b")}</div>
 
       <div class="field-group">
@@ -98,7 +108,7 @@
 
       <label class="checkbox-row">
         <input id="cm-voice-toggle" type="checkbox" ${settings.voice_answers ? "checked" : ""} />
-        <span>🔊 Read answers aloud</span>
+        <span>Read answers aloud</span>
       </label>
 
       ${
@@ -130,14 +140,12 @@
         <input id="cm-lm" type="range" min="0" max="1" step="0.05" value="${settings.lambda_mult}" />
       </div>
 
-      <div class="idx-tag">Vector directory: ${escapeHtml(cmState.persist_dir || "chroma_db")}</div>
-      <div class="btn-row" style="margin-top:0.35rem;">
-        <button id="cm-reset-btn" class="btn btn-secondary">Reset Archive</button>
+      <div class="btn-row" style="margin-top:0.45rem;">
+        <button id="cm-reset-btn" class="btn btn-secondary">Reset</button>
         <button id="cm-clear-btn" class="btn btn-secondary">Clear Chat</button>
       </div>
     `;
 
-    // Wire tabs
     container.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeSourceTab = btn.dataset.tab;
@@ -145,7 +153,6 @@
       });
     });
 
-    // Wire PDF dropzone
     const pdfInput = document.getElementById("cm-pdf-input");
     const pdfDrop = document.getElementById("cm-pdf-dropzone");
     pdfDrop.addEventListener("click", () => pdfInput.click());
@@ -222,96 +229,100 @@
       ? `
       <div class="idx-stats">
         <div class="idx-stat"><div class="idx-stat-num">${pdfCount}</div><div class="idx-stat-label">PDFs</div></div>
-        <div class="idx-stat amber"><div class="idx-stat-num">${urlCount}</div><div class="idx-stat-label">URLs</div></div>
-        <div class="idx-stat terracotta"><div class="idx-stat-num">${chunkCount}</div><div class="idx-stat-label">Indexed Passages</div></div>
+        <div class="idx-stat"><div class="idx-stat-num">${urlCount}</div><div class="idx-stat-label">URLs</div></div>
+        <div class="idx-stat"><div class="idx-stat-num">${chunkCount}</div><div class="idx-stat-label">Indexed Passages</div></div>
       </div>`
       : "";
 
-    let workspace = "";
     if (!cmState.has_vectorstore) {
-      workspace = `
-        <div class="empty-panel">
-          <b>No active documents in source database.</b><br/>
-          Add a PDF file or a URL in the sidebar and index it to start.
-        </div>`;
-    } else {
-      const suggestions = (cmState.suggested_questions || [])
-        .map(
-          (q) => `<button type="button" class="btn btn-secondary cm-suggest-btn" data-q="${escapeHtml(q)}">${escapeHtml(q)}</button>`
-        )
-        .join("");
-
-      const messagesHtml = (cmState.messages || [])
-        .map((m) => {
-          const isUser = m.role === "user";
-          const sourcesHtml = m.sources && m.sources.length
-            ? `<div class="cm-sources">Sources: ${escapeHtml(m.sources.join(", "))}</div>`
-            : "";
-          const passagesHtml = m.passages && m.passages.length
-            ? `
-              <details class="editorial-expander" style="margin-top:0.6rem; margin-bottom:0;">
-                <summary>📄 View source passages (${m.passages.length})</summary>
-                ${m.passages
-                  .map(
-                    (p) => `
-                  <div class="passage-card">
-                    <strong>${escapeHtml(p.label)}</strong><br/>${escapeHtml(p.text)}
-                  </div>`
-                  )
-                  .join("")}
-              </details>`
-            : "";
-
-          return `
-            <div class="msg ${isUser ? "user" : "assistant"}">
-              <div class="msg-label">${isUser ? "🧭 You" : "🖋️ CourseMate-AI"}</div>
-              <div class="bubble">
-                ${isUser ? escapeHtml(m.content) : renderMarkdownSafe(m.content)}
-                ${sourcesHtml}
-                ${passagesHtml}
-              </div>
-            </div>`;
-        })
-        .join("");
-
-      workspace = `
-        <details class="editorial-expander" ${!(cmState.messages || []).length ? "open" : ""}>
-          <summary>💡 Suggested questions</summary>
-          <div class="suggest-grid">${suggestions}</div>
-        </details>
-
-        ${messagesHtml ? `<div id="cm-chat-log" class="chat-log">${messagesHtml}</div>` : ""}
-
-        ${
-          latestAudioB64
-            ? `<div style="margin-bottom:0.8rem;"><audio controls autoplay src="data:audio/mp3;base64,${latestAudioB64}" style="width:100%;"></audio></div>`
-            : ""
-        }
-
-        <div class="voice-bar">
-          <button id="cm-mic-btn" type="button" class="btn ${isRecording ? "btn-recording" : "btn-secondary"}">
-            ${isRecording ? "⏹ Stop Voice Query" : "🎤 Query by voice"}
-          </button>
-          <span style="font-size:0.78rem; color:var(--cocoa);">Speak your question and click stop to transcribe &amp; ask.</span>
+      panel.innerHTML = `
+        ${stageCoralWaveHtml()}
+        <div class="stage-empty-title">No course files indexed yet</div>
+        <div class="stage-three-cols">
+          <div class="stage-col-item">
+            <div class="stage-col-title">Sources</div>
+            <div class="stage-col-desc">Drop PDFs or paste web links on the left.</div>
+          </div>
+          <div class="stage-col-item">
+            <div class="stage-col-title">Citations</div>
+            <div class="stage-col-desc">Every answer points to the exact passage.</div>
+          </div>
+          <div class="stage-col-item">
+            <div class="stage-col-title">Voice</div>
+            <div class="stage-col-desc">Ask with your microphone or listen back aloud.</div>
+          </div>
         </div>
-
-        <form id="cm-chat-form" class="chat-bar">
-          <input id="cm-chat-input" class="input" type="text" placeholder="Ask something about your indexed documents..." ${isQuerying ? "disabled" : ""} />
-          <button id="cm-send-btn" class="btn btn-sage" type="submit" ${isQuerying ? "disabled" : ""}>
-            ${isQuerying ? "Turning pages…" : "Ask"}
-          </button>
-        </form>
       `;
+      return;
     }
 
+    const suggestions = (cmState.suggested_questions || [])
+      .map(
+        (q) => `<button type="button" class="btn btn-secondary cm-suggest-btn" data-q="${escapeHtml(q)}">${escapeHtml(q)}</button>`
+      )
+      .join("");
+
+    const messagesHtml = (cmState.messages || [])
+      .map((m) => {
+        const isUser = m.role === "user";
+        const sourcesHtml = m.sources && m.sources.length
+          ? `<div class="cm-sources">Sources: ${escapeHtml(m.sources.join(", "))}</div>`
+          : "";
+        const passagesHtml = m.passages && m.passages.length
+          ? `
+            <details class="editorial-expander" style="margin-top:0.6rem; margin-bottom:0;">
+              <summary>View source passages (${m.passages.length})</summary>
+              ${m.passages
+                .map(
+                  (p) => `
+                <div class="passage-card">
+                  <strong>${escapeHtml(p.label)}</strong><br/>${escapeHtml(p.text)}
+                </div>`
+                )
+                .join("")}
+            </details>`
+          : "";
+
+        return `
+          <div class="msg ${isUser ? "user" : "assistant"}">
+            <div class="msg-label">${isUser ? "You" : "CourseMate"}</div>
+            <div class="bubble">
+              ${isUser ? escapeHtml(m.content) : renderMarkdownSafe(m.content)}
+              ${sourcesHtml}
+              ${passagesHtml}
+            </div>
+          </div>`;
+      })
+      .join("");
+
     panel.innerHTML = `
-      <div class="hero-banner sage">
-        <div class="eyebrow sage">Reading room · grounded in your sources</div>
-        <div class="hero-title">CourseMate<span class="sage">-AI</span></div>
-        <div class="hero-tagline">Upload PDFs, study notes, or web URLs and query them with cited passages and voice playback.</div>
-      </div>
       ${statsHtml}
-      ${workspace}
+      <details class="editorial-expander" ${!(cmState.messages || []).length ? "open" : ""}>
+        <summary>Suggested questions</summary>
+        <div class="suggest-grid">${suggestions}</div>
+      </details>
+
+      ${messagesHtml ? `<div id="cm-chat-log" class="chat-log">${messagesHtml}</div>` : ""}
+
+      ${
+        latestAudioB64
+          ? `<div style="margin-bottom:0.8rem;"><audio controls autoplay src="data:audio/mp3;base64,${latestAudioB64}" style="width:100%;"></audio></div>`
+          : ""
+      }
+
+      <div class="voice-bar">
+        <button id="cm-mic-btn" type="button" class="btn ${isRecording ? "btn-recording" : "btn-secondary"}">
+          ${isRecording ? "⏹ Stop Voice Query" : "🎤 Query by voice"}
+        </button>
+        <span style="font-size:0.8rem; color:var(--ink-muted);">Speak your question and click stop to transcribe &amp; ask.</span>
+      </div>
+
+      <form id="cm-chat-form" class="chat-bar">
+        <input id="cm-chat-input" class="input" type="text" placeholder="Ask something about your indexed documents..." ${isQuerying ? "disabled" : ""} />
+        <button id="cm-send-btn" class="btn btn-primary" type="submit" ${isQuerying ? "disabled" : ""}>
+          ${isQuerying ? "Turning pages…" : "Ask"}
+        </button>
+      </form>
     `;
 
     panel.querySelectorAll(".cm-suggest-btn").forEach((btn) => {
@@ -344,7 +355,7 @@
 
     const btn = document.getElementById("cm-index-btn");
     btn.disabled = true;
-    btn.textContent = "⏳ Reading & Indexing…";
+    btn.textContent = "Reading & Indexing…";
 
     try {
       const fd = new FormData();
@@ -369,7 +380,7 @@
     } catch (err) {
       showToast(err.message, "error");
       btn.disabled = false;
-      btn.textContent = "📥 Index documents";
+      btn.textContent = "Index documents";
     }
   }
 
@@ -478,7 +489,7 @@
       renderSidebar();
       renderMain();
     } catch (err) {
-      showToast("Failed to load CourseMate-AI: " + err.message, "error");
+      showToast("Failed to load CourseMate: " + err.message, "error");
     }
   }
 

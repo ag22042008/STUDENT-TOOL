@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 MinuteMind — Study &amp; Insight Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="workspace-body" data-active-room="minutemind">
+  <button id="mobile-menu-btn" class="ws-mobile-btn" aria-label="Toggle sidebar">☰ Menu</button>
+
+  <div class="ws-layout">
+    <!-- Left Dark Studio Sidebar -->
+    <aside id="sidebar" class="ws-sidebar">
+      <a href="./index.html" class="suite-wordmark ws-brand">
+        Study &amp; Insight <span>Suite</span>
+      </a>
+
+      <nav class="ws-room-nav" aria-label="Study Rooms">
+        <a href="./minutemind.html" class="ws-room-link active" aria-current="page">
+          <span class="ws-num">01</span>
+          <span>MinuteMind</span>
+        </a>
+        <a href="./coursemate.html" target="_blank" rel="noopener" class="ws-room-link">
+          <span class="ws-num">02</span>
+          <span>CourseMate</span>
+        </a>
+        <a href="./socratic.html" target="_blank" rel="noopener" class="ws-room-link">
+          <span class="ws-num">03</span>
+          <span>Socratic Tutor</span>
+        </a>
+      </nav>
+
+      <div id="sidebar-minutemind" class="ws-controls"></div>
+    </aside>
+
+    <!-- Right Dark Header + Warm Parchment Card Stage -->
+    <main class="ws-main">
+      <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+      <header class="ws-stage-header">
+        <div class="ws-eyebrow">ROOM 01 / VIDEO AND AUDIO</div>
+        <h1 class="ws-headline">
+          Press play on <span class="text-coral">what you<br />missed.</span>
+        </h1>
+        <p class="ws-subtitle">
+          Turn a lecture or meeting recording into a summary, decisions, action items and answers.
+        </p>
+      </header>
+
+      <section id="panel-minutemind" class="ws-parchment-card"></section>
+    </main>
+  </div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/minutemind.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
