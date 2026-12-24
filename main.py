@@ -23,7 +23,9 @@ app = FastAPI(
 
 # Allow CORS for optional split frontend hosting (e.g., Vercel / Netlify)
 allowed_origins = [
-    o.strip() for o in os.getenv("CORS_ORIGINS", "*").split(",") if o.strip()
+    ("*" if o.strip() == "*" else o.strip().rstrip("/"))
+    for o in os.getenv("CORS_ORIGINS", "*").split(",")
+    if o.strip()
 ]
 app.add_middleware(
     CORSMiddleware,
