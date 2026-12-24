@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: unified-ai-hub
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CHUNK_MINUTES
+        value: "30"
+      - key: TRANSCRIBE_WORKERS
+        value: "3"
+      - key: EMBED_TOKENS_PER_MINUTE
+        value: "24000"
+      - key: LLM_TIMEOUT
+        value: "60"
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: USER_AGENT
+        value: "unified-ai-hub/1.0"
