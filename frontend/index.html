@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unified AI Hub — Study &amp; Insight Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Toggle -->
+    <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle sidebar">
+      <span>☰</span> Controls
+    </button>
+
+    <!-- Editorial Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="nav-brand">
+        <div class="nav-brand-eyebrow">Unified AI Hub</div>
+        <div class="nav-brand-title">Study &amp; Insight Suite</div>
+        <div class="nav-brand-sub">MinuteMind · CourseMate · Socratic</div>
+      </div>
+
+      <div class="nav-section-label">Active Console</div>
+      <nav class="console-nav" role="tablist" aria-label="Active Console">
+        <button class="nav-pill active" data-console="minutemind" role="tab" aria-selected="true">
+          <span class="nav-dot terracotta"></span>
+          <span>MinuteMind (Video)</span>
+        </button>
+        <button class="nav-pill" data-console="coursemate" role="tab" aria-selected="false">
+          <span class="nav-dot sage"></span>
+          <span>CourseMate-AI (Documents)</span>
+        </button>
+        <button class="nav-pill" data-console="socratic" role="tab" aria-selected="false">
+          <span class="nav-dot amber"></span>
+          <span>🎓 Socratic Tutor</span>
+        </button>
+      </nav>
+
+      <hr class="divider" />
+
+      <!-- Console-specific Sidebar Panels -->
+      <div id="sidebar-minutemind" class="sidebar-panel active"></div>
+      <div id="sidebar-coursemate" class="sidebar-panel"></div>
+      <div id="sidebar-socratic" class="sidebar-panel"></div>
+    </aside>
+
+    <!-- Main Content Workspace -->
+    <main class="main-stage">
+      <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+      <section id="panel-minutemind" class="console-panel active"></section>
+      <section id="panel-coursemate" class="console-panel"></section>
+      <section id="panel-socratic" class="console-panel"></section>
+    </main>
+  </div>
+
+  <!-- Optional override for split frontend/backend deployments -->
+  <script>
+    window.API_BASE_URL = window.API_BASE_URL || "";
+  </script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/minutemind.js"></script>
+  <script src="/static/js/coursemate.js"></script>
+  <script src="/static/js/socratic.js"></script>
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
