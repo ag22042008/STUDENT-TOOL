@@ -54,6 +54,6 @@ if os.path.isdir(FRONTEND_DIR):
         app.mount("/js", StaticFiles(directory=js_dir), name="js")
     app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")
 
-    @app.get("/")
+    @app.api_route("/", methods=["GET", "HEAD"])
     def serve_index():
         return FileResponse(os.path.join(FRONTEND_DIR, "index.html"))
