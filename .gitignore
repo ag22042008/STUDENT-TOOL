@@ -1,0 +1,38 @@
+# Environment secrets
+.env
+.env.local
+.env.*.local
+.streamlit/secrets.toml
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# Local runtime caches, downloads & vector databases
+transcript_cache/
+downloades/
+downloads/
+vector_db/
+chroma_db/
+
+# Temporary media & audio files
+*.wav
+*.mp3
+*.m4a
+*.mp4
+*.mov
+*.mkv
+*.webm
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
