@@ -1,9 +1,20 @@
 /* Socratic Tutor Workspace Controller (Matches "4. Student tool workspace") */
 
 (function () {
-  const { apiFetch, escapeHtml, renderMarkdownSafe, showToast } = window.HubAPI;
+  const { apiFetch, syncStateWithWarmup, setWarmupBanner, escapeHtml, renderMarkdownSafe, showToast } = window.HubAPI;
 
-  let scState = null;
+  let scState = {
+    subjects: ["Math", "Physics", "History", "Computer Science", "General"],
+    current_subject: "General",
+    messages: [],
+    hint_level: 0,
+    current_question: "",
+    current_topic: "",
+    completed: false,
+    completion_message: "",
+    history: [],
+    progress: { total_attempted: 0, by_subject: {}, weak_areas: [], strong_areas: [] },
+  };
   let isThinking = false;
 
   function stageCoralWaveHtml() {
@@ -255,12 +266,16 @@
   }
 
   async function initSocratic() {
+    // Render UI in 0ms immediately before waiting for cloud backend
+    renderSidebar();
+    renderMain();
+
     try {
-      scState = await apiFetch("/api/socratic/state");
+      scState = await syncStateWithWarmup("/api/socratic/state", setWarmupBanner);
       renderSidebar();
       renderMain();
     } catch (err) {
-      showToast("Failed to load Socratic Tutor: " + err.message, "error");
+      showToast("Backend still waking up — try your action in a few seconds.", "warn");
     }
   }
 

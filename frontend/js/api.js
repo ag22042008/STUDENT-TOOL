@@ -1,4 +1,4 @@
-/* Shared API client, session ID management, toast & safe markdown rendering */
+/* Shared API client, cold-start retry, session ID, toast & safe markdown rendering */
 
 (function () {
   const SESSION_KEY = "unified_ai_hub_session_id";
@@ -31,6 +31,57 @@
       throw new Error(msg);
     }
     return data;
+  }
+
+  /**
+   * Non-blocking state sync with automatic retry when Render free-tier is waking up.
+   */
+  async function syncStateWithWarmup(path, onWarming) {
+    let slowTimer = setTimeout(() => {
+      if (onWarming) onWarming(true);
+    }, 1400);
+
+    const maxAttempts = 4;
+    let lastErr = null;
+    try {
+      for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+        try {
+          const data = await apiFetch(path);
+          clearTimeout(slowTimer);
+          if (onWarming) onWarming(false);
+          return data;
+        } catch (err) {
+          lastErr = err;
+          if (attempt < maxAttempts) {
+            if (onWarming) onWarming(true);
+            await new Promise((r) => setTimeout(r, 2500));
+          }
+        }
+      }
+      throw lastErr;
+    } finally {
+      clearTimeout(slowTimer);
+      if (onWarming) onWarming(false);
+    }
+  }
+
+  function setWarmupBanner(isWarming) {
+    let banner = document.getElementById("cloud-warmup-pill");
+    if (!isWarming) {
+      if (banner) banner.remove();
+      return;
+    }
+    if (!banner) {
+      banner = document.createElement("div");
+      banner.id = "cloud-warmup-pill";
+      banner.className = "toast warn";
+      banner.style.position = "fixed";
+      banner.style.top = "1rem";
+      banner.style.right = "1.25rem";
+      banner.style.zIndex = "130";
+      banner.textContent = "Waking up cloud backend (Render free tier)… UI is ready.";
+      document.body.appendChild(banner);
+    }
   }
 
   function escapeHtml(str) {
@@ -102,6 +153,8 @@
 
   window.HubAPI = {
     apiFetch,
+    syncStateWithWarmup,
+    setWarmupBanner,
     escapeHtml,
     sanitizeContent,
     renderMarkdownSafe,

@@ -2,27 +2,23 @@
 
 import base64
 import json
+import os
 from typing import List, Optional
 
 from fastapi import APIRouter, File, Form, Header, HTTPException, UploadFile
 from pydantic import BaseModel
 
 from backend.state import store
-from coursemate.core.qa_engine import cm_answer_question
-from coursemate.core.vector_store import (
-    PERSIST_DIR,
-    cm_clear_database,
-    cm_load_existing_vectorstore,
-    cm_process_documents,
-)
-from coursemate.utils.voice import (
-    VOICE_MODE_LABELS,
-    cm_synthesize_speech,
-    cm_transcribe_audio,
-)
-from shared.llm import GROQ_MODEL
 
 router = APIRouter(prefix="/api/coursemate", tags=["CourseMate"])
+
+PERSIST_DIR = "chroma_db"
+DEFAULT_MODEL_NAME = "openai/gpt-oss-120b"
+VOICE_MODE_LABELS = {
+    "auto": "Auto-detect",
+    "indian_english": "Indian English",
+    "hindi": "Hindi",
+}
 
 SUGGESTED_QUESTIONS = [
     "Summarize this document.",
@@ -47,7 +43,15 @@ class QueryRequest(BaseModel):
     voice_mode: str = "auto"
 
 
+def _has_stored_vectors() -> bool:
+    if store.get_cm_vectorstore() is not None:
+        return True
+    return os.path.isdir(PERSIST_DIR) and bool(os.listdir(PERSIST_DIR))
+
+
 def _ensure_vectorstore():
+    from coursemate.core.vector_store import cm_load_existing_vectorstore
+
     vs = store.get_cm_vectorstore()
     if vs is None:
         vs = cm_load_existing_vectorstore()
@@ -58,14 +62,14 @@ def _ensure_vectorstore():
 
 @router.get("/state")
 def get_state(x_session_id: str = Header(default="default")):
+    # Instant (<1ms) state check — avoids booting ChromaDB on page load
     session = store.get_session(x_session_id)
-    vs = _ensure_vectorstore()
     return {
-        "has_vectorstore": vs is not None,
+        "has_vectorstore": _has_stored_vectors(),
         "processed_files": session.coursemate.processed_files,
         "messages": session.coursemate.messages,
         "suggested_questions": SUGGESTED_QUESTIONS,
-        "model_name": GROQ_MODEL,
+        "model_name": DEFAULT_MODEL_NAME,
         "persist_dir": PERSIST_DIR,
         "voice_mode_labels": VOICE_MODE_LABELS,
     }
@@ -79,6 +83,8 @@ async def index_documents(
     chunk_overlap: int = Form(default=200),
     x_session_id: str = Header(default="default"),
 ):
+    from coursemate.core.vector_store import cm_process_documents
+
     session = store.get_session(x_session_id)
     try:
         urls = [u.strip() for u in json.loads(urls_json) if isinstance(u, str) and u.strip()]
@@ -121,6 +127,9 @@ def query_documents(
     req: QueryRequest,
     x_session_id: str = Header(default="default"),
 ):
+    from coursemate.core.qa_engine import cm_answer_question
+    from coursemate.utils.voice import cm_synthesize_speech
+
     query = req.query.strip()
     if not query:
         raise HTTPException(status_code=400, detail="Query cannot be empty.")
@@ -140,7 +149,7 @@ def query_documents(
                 k=req.k,
                 fetch_k=req.fetch_k,
                 lambda_mult=req.lambda_mult,
-                model_name=GROQ_MODEL,
+                model_name=DEFAULT_MODEL_NAME,
                 temperature=req.temperature,
                 vectorstore=vs,
             )
@@ -170,6 +179,8 @@ def query_documents(
 
 @router.post("/voice-transcribe")
 async def voice_transcribe(audio: UploadFile = File(...)):
+    from coursemate.utils.voice import cm_transcribe_audio
+
     audio_bytes = await audio.read()
     if not audio_bytes:
         raise HTTPException(status_code=400, detail="No audio received.")
@@ -188,6 +199,8 @@ def clear_chat(x_session_id: str = Header(default="default")):
 
 @router.post("/reset")
 def reset_archive(x_session_id: str = Header(default="default")):
+    from coursemate.core.vector_store import cm_clear_database
+
     session = store.get_session(x_session_id)
     vs = store.get_cm_vectorstore()
     cm_clear_database(vs)

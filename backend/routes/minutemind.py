@@ -1,5 +1,6 @@
 """FastAPI routes for the MinuteMind (Video & Meeting Intelligence) console."""
 
+from concurrent.futures import ThreadPoolExecutor
 import os
 import shutil
 import threading
@@ -9,11 +10,6 @@ from fastapi import APIRouter, File, Header, HTTPException, UploadFile
 from pydantic import BaseModel
 
 from backend.state import MinuteMindState, store
-from minutemind.core.extractor import actionable_items, extract_questions, key_decisions
-from minutemind.core.rag_engine import ask_questions, build_rag_chain
-from minutemind.core.summarise import generate_title, summarize
-from minutemind.utils.audio_processor import process_input
-from minutemind.utils.transcriber import transcribe_all
 
 router = APIRouter(prefix="/api/minutemind", tags=["MinuteMind"])
 
@@ -52,6 +48,13 @@ def _serialize_state(mm: MinuteMindState) -> dict:
 
 
 def _run_pipeline_worker(session_id: str, job_id: str, source_path: str) -> None:
+    # Lazy-import heavy media/LLM/Chroma modules so Uvicorn cold-starts in ~1s on Render
+    from minutemind.core.extractor import actionable_items, extract_questions, key_decisions
+    from minutemind.core.rag_engine import build_rag_chain
+    from minutemind.core.summarise import generate_title, summarize
+    from minutemind.utils.audio_processor import process_input
+    from minutemind.utils.transcriber import transcribe_all
+
     session = store.get_session(session_id)
     mm = session.minutemind
     try:
@@ -63,23 +66,27 @@ def _run_pipeline_worker(session_id: str, job_id: str, source_path: str) -> None
         mm.step_message = "02 · Transcribing speech…"
         transcription = transcribe_all(chunks)
 
-        mm.step_index = 3
-        mm.step_message = "03 · Naming the session…"
-        title = generate_title(transcription)
+        # Build Chroma vector store concurrently (uses embedding API quota, separate from chat LLMs)
+        with ThreadPoolExecutor(max_workers=1) as rag_pool:
+            rag_future = rag_pool.submit(build_rag_chain, transcription)
 
-        mm.step_index = 4
-        mm.step_message = "04 · Summarizing…"
-        summary = summarize(transcription)
+            mm.step_index = 3
+            mm.step_message = "03 · Naming the session…"
+            title = generate_title(transcription)
 
-        mm.step_index = 5
-        mm.step_message = "05 · Extracting action items, decisions & questions…"
-        actions = actionable_items(transcription)
-        decisions = key_decisions(transcription)
-        questions = extract_questions(transcription)
+            mm.step_index = 4
+            mm.step_message = "04 · Summarizing…"
+            summary = summarize(transcription)
 
-        mm.step_index = 6
-        mm.step_message = "06 · Indexing for chat…"
-        rag_chain = build_rag_chain(transcription)
+            mm.step_index = 5
+            mm.step_message = "05 · Extracting action items, decisions & questions…"
+            actions = actionable_items(transcription)
+            decisions = key_decisions(transcription)
+            questions = extract_questions(transcription)
+
+            mm.step_index = 6
+            mm.step_message = "06 · Indexing for chat…"
+            rag_chain = rag_future.result()
 
         # Only apply if this job is still the active job for the session
         if mm.job_id == job_id:
@@ -152,6 +159,8 @@ def chat_minutemind(
     req: ChatRequest,
     x_session_id: str = Header(default="default"),
 ):
+    from minutemind.core.rag_engine import ask_questions
+
     question = req.question.strip()
     if not question:
         raise HTTPException(status_code=400, detail="Question cannot be empty.")

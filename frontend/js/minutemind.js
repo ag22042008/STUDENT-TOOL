@@ -1,9 +1,30 @@
 /* MinuteMind Workspace Controller (Matches "4. Student tool workspace") */
 
 (function () {
-  const { apiFetch, escapeHtml, sanitizeContent, renderMarkdownSafe, showToast } = window.HubAPI;
+  const { apiFetch, syncStateWithWarmup, setWarmupBanner, escapeHtml, sanitizeContent, renderMarkdownSafe, showToast } = window.HubAPI;
 
-  let mmState = null;
+  let mmState = {
+    processed: false,
+    is_running: false,
+    step_index: 0,
+    step_message: "",
+    error: null,
+    title: "",
+    transcript: "",
+    summary: "",
+    action_items: "",
+    key_decisions: "",
+    open_questions: "",
+    chat_history: [],
+    steps: [
+      { num: "01", label: "Capture audio" },
+      { num: "02", label: "Transcribe speech" },
+      { num: "03", label: "Name session" },
+      { num: "04", label: "Summarize" },
+      { num: "05", label: "Extract insights" },
+      { num: "06", label: "Index for chat" },
+    ],
+  };
   let selectedFile = null;
   let pollTimer = null;
 
@@ -315,13 +336,18 @@
   }
 
   async function initMinuteMind() {
+    // Render UI in 0ms immediately before waiting for cloud backend
+    renderSidebar();
+    renderMain();
+
     try {
-      mmState = await apiFetch("/api/minutemind/state");
+      const remoteState = await syncStateWithWarmup("/api/minutemind/state", setWarmupBanner);
+      mmState = remoteState;
       renderSidebar();
       renderMain();
       if (mmState.is_running) startPolling();
     } catch (err) {
-      showToast("Failed to load MinuteMind: " + err.message, "error");
+      showToast("Backend still waking up — try your action in a few seconds.", "warn");
     }
   }
 

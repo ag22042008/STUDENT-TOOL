@@ -1,9 +1,31 @@
 /* CourseMate Workspace Controller (Matches "4. Student tool workspace") */
 
 (function () {
-  const { apiFetch, escapeHtml, renderMarkdownSafe, showToast } = window.HubAPI;
+  const { apiFetch, syncStateWithWarmup, setWarmupBanner, escapeHtml, renderMarkdownSafe, showToast } = window.HubAPI;
 
-  let cmState = null;
+  let cmState = {
+    has_vectorstore: false,
+    processed_files: [],
+    messages: [],
+    suggested_questions: [
+      "Summarize this document.",
+      "What are the key takeaways?",
+      "Explain the main topic simply.",
+      "List the most important points.",
+      "What questions does this raise?",
+      "Are there any limitations or gaps?",
+      "Give me a quick overview.",
+      "Explain like I'm new to this.",
+      "What should I remember most?",
+    ],
+    model_name: "openai/gpt-oss-120b",
+    persist_dir: "chroma_db",
+    voice_mode_labels: {
+      auto: "Auto-detect",
+      indian_english: "Indian English",
+      hindi: "Hindi",
+    },
+  };
   let selectedPdfs = [];
   let activeSourceTab = "pdf";
   let isQuerying = false;
@@ -484,12 +506,16 @@
   }
 
   async function initCourseMate() {
+    // Render UI in 0ms immediately before waiting for cloud backend
+    renderSidebar();
+    renderMain();
+
     try {
-      cmState = await apiFetch("/api/coursemate/state");
+      cmState = await syncStateWithWarmup("/api/coursemate/state", setWarmupBanner);
       renderSidebar();
       renderMain();
     } catch (err) {
-      showToast("Failed to load CourseMate: " + err.message, "error");
+      showToast("Backend still waking up — try your action in a few seconds.", "warn");
     }
   }
 

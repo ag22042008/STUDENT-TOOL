@@ -200,5 +200,14 @@
       </div>
     </div>
   </section>
+
+  <!-- Pre-warm Render backend in the background while user browses Studio Home -->
+  <script src="./js/config.js"></script>
+  <script>
+    (function () {
+      var base = (window.API_BASE_URL || "").replace(/\/+$/, "");
+      fetch(base + "/api/health", { method: "GET", mode: "cors", cache: "no-store" }).catch(function () {});
+    })();
+  </script>
 </body>
 </html>

@@ -1,13 +1,12 @@
 """FastAPI routes for the Socratic Tutor console."""
 
+from concurrent.futures import ThreadPoolExecutor
 from typing import Literal, Optional
 
 from fastapi import APIRouter, Header, HTTPException
 from pydantic import BaseModel
 
 from backend.state import SocraticState, store
-from socratic.core.hint_engine import extract_topic, get_next_hint
-from socratic.utils.progress import aggregate_progress
 
 router = APIRouter(prefix="/api/socratic", tags=["Socratic"])
 
@@ -31,6 +30,9 @@ def _compute_progress_payload(history: list) -> dict:
             "weak_areas": [],
             "strong_areas": [],
         }
+
+    # Lazy-import pandas only once at least 1 question has been completed
+    from socratic.utils.progress import aggregate_progress
 
     agg_df, weak_areas, strong_areas = aggregate_progress(history)
 
@@ -119,6 +121,8 @@ def socratic_turn(
     req: TurnRequest,
     x_session_id: str = Header(default="default"),
 ):
+    from socratic.core.hint_engine import extract_topic, get_next_hint
+
     session = store.get_session(x_session_id)
     sc = session.socratic
 
@@ -154,18 +158,28 @@ def socratic_turn(
     sc.messages.append({"role": "user", "content": display_text})
 
     effective_level = override_level if override_level is not None else sc.hint_level
-
-    if is_first_turn:
-        sc.current_topic = extract_topic(sc.current_question, sc.current_subject)
-
     hint_student_input = "" if is_first_turn else student_input
 
-    understood, reply_text = get_next_hint(
-        question=sc.current_question,
-        subject=sc.current_subject,
-        hint_level=effective_level,
-        student_input=hint_student_input,
-    )
+    if is_first_turn:
+        # Run topic classification and level-0 hint concurrently (~2x faster first response)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            topic_fut = pool.submit(extract_topic, sc.current_question, sc.current_subject)
+            hint_fut = pool.submit(
+                get_next_hint,
+                sc.current_question,
+                sc.current_subject,
+                effective_level,
+                hint_student_input,
+            )
+            sc.current_topic = topic_fut.result()
+            understood, reply_text = hint_fut.result()
+    else:
+        understood, reply_text = get_next_hint(
+            question=sc.current_question,
+            subject=sc.current_subject,
+            hint_level=effective_level,
+            student_input=hint_student_input,
+        )
 
     resolved_just_now = False
     if understood:
